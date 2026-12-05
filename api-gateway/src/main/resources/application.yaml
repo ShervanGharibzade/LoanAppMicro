@@ -1,5 +1,13 @@
 spring:
-  name: api-gateway
+  application:
+    name: api-gateway
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8081/.well-known/jwks.json
+
   cloud:
     gateway:
       server:
@@ -12,3 +20,13 @@ spring:
                 - Path=/api/auth/**
 server:
   port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+  endpoint:
+    health:
+      show-details: always
