@@ -1,10 +1,10 @@
 services:
   postgres:
     image: postgres:17
-    container_name: payflow-postgres
+    container_name: loanapp-postgres
     environment:
-      POSTGRES_USER: payflow
-      POSTGRES_PASSWORD: payflow_dev_password
+      POSTGRES_USER: loanapp
+      POSTGRES_PASSWORD: loanapp_password
       POSTGRES_DB: postgres
     ports:
       - "5432:5432"
@@ -19,7 +19,7 @@ services:
 
   redis:
     image: redis:7
-    container_name: payflow-redis
+    container_name: loanapp-redis
     ports:
       - "6379:6379"
     volumes:
@@ -28,19 +28,19 @@ services:
 
   rabbitmq:
     image: rabbitmq:4-management
-    container_name: payflow-rabbitmq
+    container_name: loanapp-rabbitmq
     ports:
       - "5672:5672"
       - "15672:15672"
     environment:
-      RABBITMQ_DEFAULT_USER: payflow
-      RABBITMQ_DEFAULT_PASS: payflow_dev_password
+      RABBITMQ_DEFAULT_USER: loanapp
+      RABBITMQ_DEFAULT_PASS: loanapp_password
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
 
   kafka:
     image: apache/kafka:4.0.0
-    container_name: payflow-kafka
+    container_name: loanapp-kafka
     ports:
       - "9092:9092"
     environment:
