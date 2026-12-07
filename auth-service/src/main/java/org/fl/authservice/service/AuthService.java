@@ -1,13 +1,13 @@
 package org.fl.authservice.service;
 
 import lombok.RequiredArgsConstructor;
-import lombok.Value;
 import org.fl.authservice.domain.User;
 import org.fl.authservice.dto.*;
 import org.fl.authservice.event.UserRegisteredEvent;
 import org.fl.authservice.exception.EmailAlreadyRegisteredException;
 import org.fl.authservice.exception.InvalidCredentialsException;
 import org.fl.authservice.repository.AuthRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

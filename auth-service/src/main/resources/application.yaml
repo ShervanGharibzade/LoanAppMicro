@@ -1,8 +1,10 @@
 spring:
   config:
     import: file:../infrastructure/kafka/config/topics.properties
+
   application:
     name: auth-service
+
   kafka:
     bootstrap-servers: localhost:9092
     producer:
@@ -11,11 +13,13 @@ spring:
       acks: all
       properties:
         enable.idempotence: true
+
   datasource:
     url: jdbc:postgresql://localhost:5432/auth_db
     username: loanapp
     password: loanapp_password
     driver-class-name: org.postgresql.Driver
+
   jpa:
     hibernate:
       ddl-auto: validate
@@ -40,12 +44,14 @@ loanapp:
     key-id: loanapp-key-1
     private-key: ${JWT_PRIVATE_KEY:changeme}
     public-key: ${JWT_PUBLIC_KEY:changeme}
+
   outbox:
     publisher:
       enabled: true
   rate-limit:
     login: 20
     register: 10
+
 management:
   endpoints:
     web:
