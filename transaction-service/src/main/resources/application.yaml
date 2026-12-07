@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: transaction
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pro}
+    username: ${DB_USERNAME:loanapp}
+    password: ${DB_PASSWORD:loanapp}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:loanapp}
+    password: ${RABBITMQ_PASSWORD:loanapp_password}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: auto
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          initial-interval: 1000ms
+          multiplier: 2
+          max-interval: 10000ms
+          max-attempts: 3
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+
+server:
+  port: 8087
+app:
+  outbox:
+    poll-interval-ms: 1000
