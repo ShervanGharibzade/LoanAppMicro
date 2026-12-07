@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: file:../infrastructure/kafka/config/topics.properties
   application:
     name: auth-service
   kafka:
